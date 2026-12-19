@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1316">
+  <meta name="description" content="Отчёт NovaSkill о потоке заявок, скорости обработки и потребности в собственном отделе продаж.">
+  <title>NovaSkill — свой отдел продаж</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">К отчёту</a>
+  <header class="site-header container">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">N</span> NovaSkill</div>
+    <nav aria-label="Разделы отчёта">
+      <a href="#flow">Поток</a>
+      <a href="#speed">Скорость</a>
+      <a href="#funnel">Воронка</a>
+      <a href="#staff">Штат</a>
+    </nav>
+    <span class="edition">06–08 / 2026</span>
+  </header>
+
+  <main class="container">
+    <section class="section overview" id="overview" aria-labelledby="overview-title">
+      <div class="section-toolbar">
+        <p class="eyebrow">Отчёт для руководителя</p>
+        <div class="segmented" id="period-controls" role="group" aria-label="Месяц отчёта">
+          <button type="button" data-period="0" aria-pressed="false">Июнь</button>
+          <button type="button" data-period="1" aria-pressed="false">Июль</button>
+          <button type="button" data-period="2" aria-pressed="true">Август</button>
+        </div>
+      </div>
+      <div class="hero-layout">
+        <div class="hero-intro">
+          <h1 id="overview-title">Свой отдел продаж —<br><em>следующий шаг.</em></h1>
+          <p>Поток растёт, а первое касание занимает часы. Рекомендуем поэтапный переход с вечерним покрытием и усилением на запусках.</p>
+        </div>
+        <aside class="card hero-target" aria-label="Целевой штат">
+          <p class="eyebrow">Целевой штат · 5/2</p>
+          <div class="figure-line">
+            <strong class="number large accent" data-value="target"></strong>
+            <span>сотрудников<br><small>с резервом</small></span>
+          </div>
+          <p class="small"><span data-value="minimum"></span> менеджеров в смене — расчётный минимум</p>
+          <a class="button" href="#recommendation">Показать рекомендацию <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <dl class="kpi-grid" aria-live="polite" aria-label="Ключевые показатели">
+        <div class="card kpi"><dt>Тёплые контакты / день</dt><dd class="number" id="warm-kpi"></dd><dd class="kpi-note" id="warm-change"></dd></div>
+        <div class="card kpi"><dt>Горячие заявки / день</dt><dd class="number" id="hot-kpi"></dd><dd class="kpi-note" id="hot-change"></dd></div>
+        <div class="card kpi"><dt>Медиана первого касания</dt><dd class="number" data-value="touch"></dd><dd class="small">За весь период</dd></div>
+        <div class="card kpi"><dt>Ответ за 15 минут</dt><dd class="number" data-value="quick"></dd><dd class="small">За весь период</dd></div>
+      </dl>
+      <p class="small block-note" id="period-note"></p>
+    </section>
+
+    <section class="section" id="flow" aria-labelledby="flow-title">
+      <header class="section-heading">
+        <p class="eyebrow">Поток и динамика</p>
+        <h2 id="flow-title">Поток почти удвоился за три месяца</h2>
+        <p id="flow-change"></p>
+      </header>
+      <div class="split layout-wide">
+        <div class="card">
+          <div class="card-heading"><h3>Средний поток в день</h3><span class="small" id="chart-month"></span></div>
+          <div class="charts">
+            <figure><figcaption class="small">Тёплые контакты · шкала до 200</figcaption><ul class="chart" id="warm-chart"></ul></figure>
+            <figure><figcaption class="small">Горячие заявки · шкала до 20</figcaption><ul class="chart" id="hot-chart"></ul></figure>
+          </div>
+          <p class="small block-note">В августе на 1 горячую заявку приходилось около <span data-value="augustRatio"></span> тёплого контакта. Шкалы графиков различаются.</p>
+        </div>
+        <div class="stack">
+          <article class="card">
+            <h3 class="figure-line"><strong class="number accent" data-value="evening"></strong><span>контактов вечером</span></h3>
+            <div class="track evening-track" aria-hidden="true"><div class="fill" data-meter="evening"></div></div>
+            <div class="meter-labels small"><span>18:30–22:30</span><span><span data-value="otherHours"></span> — остальное время</span></div>
+          </article>
+          <article class="card">
+            <div class="card-heading"><h3>Живой запуск</h3><span class="small">обычно 2 дня</span></div>
+            <dl class="launch-grid">
+              <div><dt>контактов в среднем / день</dt><dd class="number" data-value="launchAverage"></dd></div>
+              <div><dt>пик контактов / день</dt><dd class="number" data-value="launchPeak"></dd></div>
+              <div><dt>пик горячих / день</dt><dd class="number" data-value="launchHotPeak"></dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+      <p class="small block-note">Отдел обрабатывает обращения 7 дней в неделю.</p>
+    </section>
+
+    <section class="section" id="speed" aria-labelledby="speed-title">
+      <header class="section-heading">
+        <p class="eyebrow">Скорость обработки</p>
+        <h2 id="speed-title">Первое касание — через <span data-value="touch"></span></h2>
+        <p>Сейчас только <span data-value="quick"></span> получают ответ за 15 минут.</p>
+      </header>
+      <div class="split layout-even">
+        <article class="card">
+          <h3 class="number accent" data-value="touch"></h3>
+          <p class="caption">Медиана первого касания · весь период</p>
+          <div class="metric">
+            <div><span>Ответ за 15 минут</span><strong data-value="quick"></strong></div>
+            <div class="track" aria-hidden="true"><div class="fill" data-meter="quick"></div></div>
+          </div>
+          <div class="metric">
+            <div><span>Ответ за 3 рабочих часа</span><strong data-value="threeHours"></strong></div>
+            <div class="track" aria-hidden="true"><div class="fill" data-meter="threeHours"></div></div>
+          </div>
+        </article>
+        <div class="stack">
+          <article class="card">
+            <h3 class="number" data-value="automation"></h3>
+            <p class="caption">Входящих сообщений сначала обрабатывает только автоматика. Менеджер подключается позже или не подключается.</p>
+          </article>
+          <article class="card">
+            <h3>Что измерить в пилоте</h3>
+            <p class="caption">Время первого ответа менеджера и долю обращений с таким ответом за 15 минут.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="funnel" aria-labelledby="funnel-title">
+      <header class="section-heading section-toolbar">
+        <div>
+          <p class="eyebrow">Воронка</p>
+          <h2 id="funnel-title">Горячие заявки конвертируются лучше</h2>
+          <p>Каждый этап — из 100 входов в выбранную воронку.</p>
+        </div>
+        <div class="segmented" id="funnel-controls" role="group" aria-label="Тип воронки">
+          <button type="button" data-funnel="warm" aria-pressed="true">Тёплые контакты</button>
+          <button type="button" data-funnel="hot" aria-pressed="false">Горячие заявки</button>
+        </div>
+      </header>
+      <div class="split layout-wide" aria-live="polite">
+        <article class="card">
+          <div class="card-heading"><h3 id="funnel-type"></h3><span class="small">из 100</span></div>
+          <ol class="funnel-chart" id="funnel-chart"></ol>
+        </article>
+        <article class="card">
+          <h3 class="eyebrow">Полная оплата за 14 дней</h3>
+          <p class="number large accent spaced" id="funnel-paid"></p>
+          <p class="caption" id="funnel-summary"></p>
+          <p class="small block-note">Приоритет горячих заявок — гипотеза для проверки в пилоте.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="staff" aria-labelledby="staff-title">
+      <header class="section-heading">
+        <p class="eyebrow">Загрузка и штат</p>
+        <h2 id="staff-title"><span data-value="minimum"></span> менеджеров в смене — минимум</h2>
+        <p><span data-value="dailyWork"></span> полезных часов в день ÷ <span data-value="shiftWork"></span> часов на менеджера = <span data-value="rawMinimum"></span>. Округляем вверх, чтобы закрыть каждый день.</p>
+      </header>
+      <div class="split layout-even">
+        <article class="card">
+          <div class="card-heading">
+            <h3><label for="shift-size">Менеджеров в смене</label></h3>
+            <span class="status" id="shift-status" role="status"></span>
+          </div>
+          <div class="scenario-controls">
+            <div class="figure-line"><output class="number large" id="shift-count" for="shift-size"></output><span>чел.</span></div>
+            <div class="step-controls">
+              <button type="button" id="shift-minus" aria-label="Убрать одного менеджера">−</button>
+              <button type="button" id="shift-plus" aria-label="Добавить одного менеджера">+</button>
+            </div>
+          </div>
+          <input type="range" id="shift-size" min="4" max="12" value="7" aria-describedby="shift-rules">
+          <div class="meter-labels small"><span>4 человека</span><span>12 человек</span></div>
+          <dl class="scenario-metrics">
+            <div><dt>на одного / день</dt><dd class="number" id="load-each"></dd></div>
+            <div><dt>мощность смены</dt><dd class="number" id="shift-capacity"></dd></div>
+            <div><dt>запас / дефицит</dt><dd class="number" id="shift-balance"></dd></div>
+          </dl>
+          <div class="track capacity-track" aria-hidden="true"><div class="fill" id="capacity-fill"></div><span id="capacity-marker"></span></div>
+          <div class="meter-labels small"><span>0 ч</span><span><span data-value="dailyWork"></span> ч — потребность</span><span id="capacity-max"></span></div>
+          <p class="scenario-message" id="shift-message"></p>
+          <p class="small block-note" id="shift-rules">Дефицит — до 6 человек, баланс — 7, резерв — от 8. Баланс означает минимальный целый состав, покрывающий 48 ч.</p>
+          <p class="small block-note">Нагрузка на человека = 48 ÷ состав. Мощность = 7 × состав. Разница = мощность − 48.</p>
+        </article>
+        <article class="card">
+          <h3>Потребность в штате</h3>
+          <p class="caption"><span data-value="minimum"></span> мест × 7 дней = <strong><span data-value="weeklyNeed"></span> выходов в неделю</strong>. Один выход — смена одного менеджера.</p>
+          <dl class="staff-results">
+            <div><dt>При 6 сменах в неделю<small id="six-formula"></small></dt><dd class="number" data-value="sixStaff"></dd></div>
+            <div><dt>База при графике 5/2<small id="five-formula"></small></dt><dd class="number" data-value="fiveStaff"></dd></div>
+            <div><dt>Штат при 5/2 с резервом<small id="reserve-formula"></small></dt><dd class="number accent" data-value="target"></dd></div>
+          </dl>
+          <div class="card-heading reserve-heading">
+            <label for="reserve-size">Резерв на отсутствия и пики</label>
+            <output class="accent" id="reserve-percent" for="reserve-size"></output>
+          </div>
+          <input type="range" id="reserve-size" min="0" max="30" step="1" value="15" aria-describedby="reserve-details">
+          <div class="meter-labels small"><span>0%</span><span>30%</span></div>
+          <p class="small block-note" id="reserve-details" aria-live="polite"></p>
+          <p class="small block-note">Резерв закладываем как долю плановых смен, которые могут выпадать из базового покрытия. Точный штат на пики можно определить после замера трудозатрат запусков.</p>
+        </article>
+      </div>
+      <article class="card outsource">
+        <h3>Загрузка текущего подрядчика</h3>
+        <dl class="outsourcing-grid" id="outsourcing-grid"></dl>
+      </article>
+      <p class="small block-note">6,2 ч — зафиксированная активность подрядчика. 7 ч — допущение о полезном времени сотрудника своей команды. Помесячных трудозатрат в задании нет.</p>
+    </section>
+
+    <section class="section decision-section" aria-labelledby="recommendation-title">
+      <div class="card decision" id="recommendation" tabindex="-1">
+        <div>
+          <p class="eyebrow">Итоговое решение</p>
+          <h2 id="recommendation-title">Переходить поэтапно.</h2>
+          <div class="figure-line"><strong class="number large accent" data-value="target"></strong><span>сотрудников<br><small>целевой штат 5/2</small></span></div>
+          <p class="caption">Своя команда даст больше контроля над вечерним покрытием и скоростью ответа. Экономику перехода проверим в пилоте.</p>
+        </div>
+        <ol class="decision-steps">
+          <li><div><h3>Запустить вечерний пилот</h3><p>Обеспечить покрытие 18:30–22:30 и проверить приоритет горячих заявок. Сохранить подрядчика на переходный период.</p></div></li>
+          <li><div><h3>Выйти на <span data-value="minimum"></span> менеджеров в смене</h3><p>Базовый штат — <span data-value="fiveStaff"></span>, с выбранным резервом — <span data-value="target"></span>. На запусках предусмотреть усиление после замера фактической нагрузки.</p></div></li>
+          <li><div><h3>Проверить эффект</h3><p>Сравнить время первого ответа менеджера, долю ответов за 15 минут, оплаты за 14 дней и стоимость обработки.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>NovaSkill / тестовые данные · CRM, телефония, платформа курса</span>
+    <span>Июнь — август 2026 · отдел работает 7 дней в неделю</span>
+  </footer>
+</body>
+</html>
